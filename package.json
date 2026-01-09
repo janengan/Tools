@@ -1,0 +1,86 @@
+{
+  "name": "jht-resource-generator",
+  "displayName": "JHT Resource Translator",
+  "description": "Send selected text to API with translations",
+  "version": "0.0.2",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:jht-resource-generator.createResource"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jht-resource-generator.createResource",
+        "title": "Send Selection to Resource API",
+        "category": "Resource Translator"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "jht-resource-generator.createResource",
+          "group": "navigation@100",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Resource Translator",
+      "properties": {
+        "resourceTranslator.apiEndpoint": {
+          "type": "string",
+          "default": "https://example.com/api/resources",
+          "description": "HTTP endpoint to POST resource payloads to."
+        },
+        "resourceTranslator.apiToken": {
+          "type": "string",
+          "default": "",
+          "description": "Optional bearer token added as Authorization header. Leave blank to skip."
+        },
+        "resourceTranslator.includeMetadata": {
+          "type": "boolean",
+          "default": true,
+          "description": "Send file path and selection range metadata with the payload."
+        },
+        "resourceTranslator.allowInsecureCertificates": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow self-signed/invalid TLS certificates (development only)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.107.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.48.1",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "ts-loader": "^9.5.4",
+    "webpack": "^5.103.0",
+    "webpack-cli": "^6.0.1",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  },
+  "dependencies": {
+    "undici": "^6.19.8"
+  }
+}
