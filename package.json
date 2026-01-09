@@ -2,7 +2,11 @@
   "name": "jht-resource-generator",
   "displayName": "JHT Resource Translator",
   "description": "Send selected text to API with translations",
-  "version": "0.0.2",
+  "version": "0.5.4",
+  "publisher": "jht-solutions",
+  "author": {
+    "name": "Jan Erik Engan"
+  },
   "engines": {
     "vscode": "^1.107.0"
   },
@@ -10,21 +14,57 @@
     "Other"
   ],
   "activationEvents": [
-    "onCommand:jht-resource-generator.createResource"
+    "onCommand:jht-resource-generator.createResource",
+    "onCommand:jht-resource-generator.submenu",
+    "onCommand:jht-resource-generator.item1",
+    "onCommand:jht-resource-generator.item2",
+    "onCommand:jht-resource-generator.item3",
+    "onCommand:jht-resource-generator.item4",
+    "onCommand:jht-resource-generator.item5"
   ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
+        "command": "jht-resource-generator.submenu",
+        "title": "Resource Translator",
+        "category": "Resource Translator"
+      },
+      {
         "command": "jht-resource-generator.createResource",
         "title": "Send Selection to Resource API",
+        "category": "Resource Translator"
+      },
+      {
+        "command": "jht-resource-generator.item1",
+        "title": "Loading...",
+        "category": "Resource Translator"
+      },
+      {
+        "command": "jht-resource-generator.item2",
+        "title": "Loading...",
+        "category": "Resource Translator"
+      },
+      {
+        "command": "jht-resource-generator.item3",
+        "title": "Loading...",
+        "category": "Resource Translator"
+      },
+      {
+        "command": "jht-resource-generator.item4",
+        "title": "Loading...",
+        "category": "Resource Translator"
+      },
+      {
+        "command": "jht-resource-generator.item5",
+        "title": "Loading...",
         "category": "Resource Translator"
       }
     ],
     "menus": {
       "editor/context": [
         {
-          "command": "jht-resource-generator.createResource",
+          "command": "jht-resource-generator.submenu",
           "group": "navigation@100",
           "when": "editorHasSelection"
         }
